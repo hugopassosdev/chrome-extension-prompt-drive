@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt DRIVE</title>
+    <link rel="stylesheet" href="app/styles/main.css" />
+    <link rel="stylesheet" href="app/styles/components.css" />
+    <link rel="stylesheet" href="app/styles/responsive.css" />
+  </head>
+  <body>
+    <!-- =========================
+      App Shell
+    ========================= -->
+    <div class="app" data-testid="appRoot">
+      <header class="header" aria-label="Cabeçalho">
+        <div class="header__left">
+          <div class="logo" aria-hidden="true">🧠</div>
+          <div class="header__title">Prompt DRIVE</div>
+        </div>
+
+        <div class="header__right" aria-label="Ações">
+          <button
+            id="btnCreateFolder"
+            class="icon-btn"
+            type="button"
+            title="Criar nova pasta"
+            aria-label="Criar nova pasta"
+            data-action="open-create-folder"
+          >
+            + pasta
+          </button>
+          <button
+            id="btnCreatePrompt"
+            class="icon-btn"
+            type="button"
+            title="Criar novo prompt"
+            aria-label="Criar novo prompt"
+            data-action="open-create-prompt"
+          >
+            + prompt
+          </button>
+          <button
+            id="btnImportFolder"
+            class="icon-btn icon-btn--ghost"
+            type="button"
+            title="Importar pasta (Premium)"
+            aria-label="Importar pasta"
+            data-action="open-import"
+          >
+            Importar
+          </button>
+          <button
+            id="btnLicenseKey"
+            class="icon-btn icon-btn--ghost"
+            type="button"
+            title="Ativar Premium"
+            aria-label="Ativar Premium"
+            data-action="open-license"
+          >
+            Serial Key
+          </button>
+          <div id="promptCounter" class="counter" aria-label="Contador de prompts">0 / 5</div>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main" role="main">
+        <section class="content" aria-label="Conteúdo">
+          <div id="foldersContainer" class="folders" aria-label="Pastas"></div>
+        </section>
+      </main>
+
+      <footer class="footer" aria-label="Rodapé">
+        <span id="userPlanBadge" class="badge badge--free" aria-label="Plano do usuário">Free</span>
+      </footer>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- =========================
+      Dialogs
+    ========================= -->
+
+    <!-- Create Folder Dialog -->
+    <dialog id="folderDialog" class="dialog" role="dialog" aria-label="Criar pasta">
+      <form class="dialog__form" method="dialog" data-action="submit-create-folder">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Criar pasta</h2>
+        </header>
+        <div class="dialog__body">
+          <label class="field">
+            <span class="field__label">Nome da pasta</span>
+            <input
+              class="field__input"
+              name="folderName"
+              type="text"
+              autocomplete="off"
+              required
+              minlength="1"
+              maxlength="60"
+              data-testid="folderNameInput"
+            />
+            <span class="field__error" data-testid="folderNameError"></span>
+          </label>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--primary" type="submit">Criar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Edit Folder Dialog -->
+    <dialog id="editFolderDialog" class="dialog" role="dialog" aria-label="Editar pasta">
+      <form class="dialog__form" method="dialog" data-action="submit-edit-folder">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Editar pasta</h2>
+        </header>
+        <div class="dialog__body">
+          <label class="field">
+            <span class="field__label">Nome da pasta</span>
+            <input class="field__input" name="folderName" type="text" autocomplete="off" required />
+            <span class="field__error" data-testid="editFolderNameError"></span>
+          </label>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--primary" type="submit">Salvar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Delete Folder Dialog -->
+    <dialog id="deleteFolderDialog" class="dialog" role="dialog" aria-label="Excluir pasta">
+      <form class="dialog__form" method="dialog" data-action="submit-delete-folder">
+        <header class="dialog__header">
+          <div class="dialog__title-row">
+            <div class="dialog__emoji" aria-hidden="true">📁</div>
+            <h2 class="dialog__title">Excluir pasta</h2>
+          </div>
+          <div class="dialog__subtitle" data-testid="deleteFolderSubtitle"></div>
+        </header>
+        <div class="dialog__body">
+          <p class="dialog__warning">
+            Esta ação é <strong>permanente</strong> e removerá todos os prompts desta pasta.
+          </p>
+          <label class="field">
+            <span class="field__label">Digite o nome da pasta para confirmar</span>
+            <input class="field__input" name="confirmFolderName" type="text" autocomplete="off" required />
+            <span class="field__error" data-testid="deleteFolderNameError"></span>
+          </label>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--danger" type="submit">Excluir Pasta</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Create Prompt Dialog -->
+    <dialog id="promptDialog" class="dialog" role="dialog" aria-label="Criar prompt">
+      <form class="dialog__form" method="dialog" data-action="submit-create-prompt">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Criar prompt</h2>
+        </header>
+        <div class="dialog__body">
+          <label class="field">
+            <span class="field__label">Pasta</span>
+            <select class="field__input" name="folderId" required data-testid="promptFolderSelect"></select>
+          </label>
+          <label class="field">
+            <span class="field__label">Nome</span>
+            <input class="field__input" name="nome" type="text" autocomplete="off" required maxlength="80" />
+            <span class="field__error" data-testid="promptNameError"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Conteúdo</span>
+            <textarea class="field__input field__input--textarea" name="conteudo" rows="6" required></textarea>
+            <span class="field__error" data-testid="promptContentError"></span>
+          </label>
+          <div class="hint" role="note">
+            <strong>💡 Dica:</strong> Use variáveis no formato <code>[nome]</code> para tornar seus prompts mais flexíveis e
+            reutilizáveis. Exemplo: <em>'Crie um post sobre [tema] para [plataforma]'</em>
+          </div>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--primary" type="submit">Criar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Edit Prompt Dialog -->
+    <dialog id="promptEditDialog" class="dialog" role="dialog" aria-label="Editar prompt">
+      <form class="dialog__form" method="dialog" data-action="submit-edit-prompt">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Editar prompt</h2>
+        </header>
+        <div class="dialog__body">
+          <label class="field">
+            <span class="field__label">Pasta</span>
+            <select class="field__input" name="folderId" required data-testid="promptEditFolderSelect"></select>
+          </label>
+          <label class="field">
+            <span class="field__label">Nome</span>
+            <input class="field__input" name="nome" type="text" autocomplete="off" required maxlength="80" />
+            <span class="field__error" data-testid="promptEditNameError"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Conteúdo</span>
+            <textarea class="field__input field__input--textarea" name="conteudo" rows="6" required></textarea>
+            <span class="field__error" data-testid="promptEditContentError"></span>
+          </label>
+          <div class="hint" role="note">
+            <strong>💡 Dica:</strong> Use variáveis no formato <code>[nome]</code> para tornar seus prompts mais flexíveis e
+            reutilizáveis. Exemplo: <em>'Crie um post sobre [tema] para [plataforma]'</em>
+          </div>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--primary" type="submit">Salvar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Confirm Delete Prompt Dialog -->
+    <dialog id="confirmDeletePromptDialog" class="dialog" role="dialog" aria-label="Excluir prompt">
+      <form class="dialog__form" method="dialog" data-action="submit-delete-prompt">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Excluir prompt</h2>
+        </header>
+        <div class="dialog__body">
+          <p class="dialog__warning">Tem certeza que deseja excluir este prompt?</p>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--danger" type="submit" data-testid="confirmDeletePromptBtn">Excluir</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- License Dialog -->
+    <dialog id="licenseDialog" class="dialog" role="dialog" aria-label="Ativar Premium">
+      <form class="dialog__form" method="dialog" data-action="submit-license">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Ativar Premium</h2>
+        </header>
+        <div class="dialog__body">
+          <label class="field">
+            <span class="field__label">Serial Key</span>
+            <input class="field__input" name="licenseKey" type="text" autocomplete="off" required />
+            <span class="field__error" data-testid="licenseError"></span>
+          </label>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--primary" type="submit">Ativar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Import Dialog -->
+    <dialog id="importDialog" class="dialog" role="dialog" aria-label="Importar pasta">
+      <form class="dialog__form" method="dialog" data-action="submit-import">
+        <header class="dialog__header">
+          <h2 class="dialog__title">Importar pasta (Premium)</h2>
+        </header>
+        <div class="dialog__body">
+          <label class="field">
+            <span class="field__label">Arquivo JSON</span>
+            <input class="field__input" name="file" type="file" accept="application/json" />
+          </label>
+          <label class="field">
+            <span class="field__label">Ou cole o JSON aqui</span>
+            <textarea class="field__input field__input--textarea" name="jsonText" rows="8"></textarea>
+          </label>
+          <div class="hint hint--muted">
+            Esperado: <code>{ "folder": { ... }, "prompts": [ ... ] }</code>
+          </div>
+          <span class="field__error" data-testid="importError"></span>
+        </div>
+        <footer class="dialog__footer">
+          <button class="btn" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="btn btn--primary" type="submit">Importar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="app/scripts/app.js"></script>
+  </body>
+</html>
+

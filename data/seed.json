@@ -1,0 +1,65 @@
+{
+  "folders": [
+    {
+      "id": "4b7e7d37-6f31-4f0d-9f54-2b2ab2f3b3c1",
+      "name": "Marketing",
+      "createdAt": 1704067200000,
+      "updatedAt": 1704067200000
+    },
+    {
+      "id": "c1d98f0a-7b46-46e2-9f8d-5b2b4d7db2ac",
+      "name": "Desenvolvimento",
+      "createdAt": 1704153600000,
+      "updatedAt": 1704153600000
+    },
+    {
+      "id": "e4d9f1a8-2c2e-4b0a-bc39-2a826f6d5f80",
+      "name": "Suporte",
+      "createdAt": 1704240000000,
+      "updatedAt": 1704240000000
+    }
+  ],
+  "prompts": [
+    {
+      "id": "b7a7c0ef-7e8e-4e12-8a16-ec0a7a9aaf63",
+      "folderId": "4b7e7d37-6f31-4f0d-9f54-2b2ab2f3b3c1",
+      "nome": "Post para Redes Sociais",
+      "conteudo": "Crie um post engajador para [plataforma] sobre [tema]. Inclua uma chamada para ação clara e use uma linguagem [tom].",
+      "createdAt": 1704067200000,
+      "updatedAt": 1704067200000
+    },
+    {
+      "id": "8a1f2c26-7c78-4e34-9aa9-b9f2bd7d0f0a",
+      "folderId": "4b7e7d37-6f31-4f0d-9f54-2b2ab2f3b3c1",
+      "nome": "Email Marketing",
+      "conteudo": "Escreva um email de marketing para promover [produto/serviço]. O email deve ser persuasivo, mas não agressivo, e destacar os principais benefícios.",
+      "createdAt": 1704070800000,
+      "updatedAt": 1704070800000
+    },
+    {
+      "id": "2f6a3a1f-5e1f-4df5-8d9f-2e3f2a8d9e91",
+      "folderId": "c1d98f0a-7b46-46e2-9f8d-5b2b4d7db2ac",
+      "nome": "Revisão de Código",
+      "conteudo": "Revise o seguinte código [código] e forneça feedback sobre: performance, segurança, legibilidade e boas práticas.",
+      "createdAt": 1704153600000,
+      "updatedAt": 1704153600000
+    },
+    {
+      "id": "5d8b8a3c-9b2c-4e01-9a9e-5cb2b7d9a1d1",
+      "folderId": "c1d98f0a-7b46-46e2-9f8d-5b2b4d7db2ac",
+      "nome": "Documentação de API",
+      "conteudo": "Crie documentação completa para a API [nome]. Inclua exemplos de requisições, respostas e casos de uso.",
+      "createdAt": 1704157200000,
+      "updatedAt": 1704157200000
+    },
+    {
+      "id": "d0c7a9ce-9d2b-4f72-a5a0-1ad9d0f1e8c2",
+      "folderId": "e4d9f1a8-2c2e-4b0a-bc39-2a826f6d5f80",
+      "nome": "Resposta de Suporte",
+      "conteudo": "Crie uma resposta profissional e empática para o seguinte problema do cliente: [descrição do problema]. A resposta deve ser clara e oferecer uma solução.",
+      "createdAt": 1704240000000,
+      "updatedAt": 1704240000000
+    }
+  ]
+}
+

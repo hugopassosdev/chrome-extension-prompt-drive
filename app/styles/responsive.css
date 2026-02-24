@@ -1,0 +1,22 @@
+@media (max-width: 768px) {
+  .header__right {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 320px) {
+  .header__title {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding: 14px;
+  }
+}
+
